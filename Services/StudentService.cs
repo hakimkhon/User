@@ -8,30 +8,56 @@ public class StudentService : IStudentService
 
     public void AddManyStudent(List<Student> students)
     {
-        if (students.Count == 0)
+        if (students == null || students.Count == 0)
             throw new Exception("To'plam bo'sh bo'lmasin");
-        else
+
+        foreach (var student in students)
         {
-            foreach (var item in students)
-            {
-                AddStudent(item);
-            }
-            Console.WriteLine("Studentlar to'plami qo'shildi");
+            AddStudent(student);
         }
+
+        Console.WriteLine($"Jami {students.Count} ta student qo'shildi");
     }
 
     public void AddStudent(Student student)
     {
         if (student == null)
-            throw new Exception("Student is Null");
+        {
+            Console.WriteLine("Student mavjud emas!");
+            return;
+        }
 
         if (string.IsNullOrWhiteSpace(student.Name))
-            throw new Exception("Student name is null");
-        else
         {
-            student.ID = _nextID++;
-            _students.Add(student);
-            Console.WriteLine($"{student.Name} qo'shildi");
+            Console.WriteLine("Student ismi bo'sh bo'lmasin!");
+            return;
         }
+
+        student.Name = student.Name.Trim();
+        student.ID = _nextID++;
+
+        _students.Add(student);
+
+        Console.WriteLine($"{student.Name} qo'shildi");
+    }
+
+    public void ShowStudents()
+    {
+        if (_students.Count == 0)
+        {
+            Console.WriteLine("Talabalar ro'yxati bo'sh!");
+            return;
+        }
+
+        Console.WriteLine("\nTALABALAR RO'YXATI");
+        Console.WriteLine("------------------------------");
+
+        foreach (var student in _students)
+        {
+            Console.WriteLine($"{student.ID}. {student.Name}");
+        }
+
+        Console.WriteLine("------------------------------");
+        Console.WriteLine($"Jami talabalar: {_students.Count} ta");
     }
 }

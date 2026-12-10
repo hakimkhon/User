@@ -4,9 +4,10 @@ internal class Program
 {
     private static void Main(string[] args)
     {
-        Student newStudent = new Student("Alisher");
-        
-        var studentServise = new StudentService();
-        studentServise.AddStudent(newStudent);      
+        IStudentService studentService = new StudentService();
+
+        StudentMenu studentMenu = new StudentMenu(studentService);
+
+        studentMenu.Run();
     }
 }
