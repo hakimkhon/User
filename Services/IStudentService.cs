@@ -7,4 +7,8 @@ public interface IStudentService
     void AddManyStudent(List<Student> student);
 
     void ShowStudents();
+
+    void UpdateStudent(int id, string name);
+
+    void DeleteStudent(int id);
 }

@@ -41,6 +41,11 @@ public class StudentService : IStudentService
         Console.WriteLine($"{student.Name} qo'shildi");
     }
 
+    public void DeleteStudent(int id)
+    {
+        throw new NotImplementedException();
+    }
+
     public void ShowStudents()
     {
         if (_students.Count == 0)
@@ -59,5 +64,10 @@ public class StudentService : IStudentService
 
         Console.WriteLine("------------------------------");
         Console.WriteLine($"Jami talabalar: {_students.Count} ta");
+    }
+
+    public void UpdateStudent(int id, string name)
+    {
+        throw new NotImplementedException();
     }
 }
